@@ -224,15 +224,15 @@ Accepts a list of up to 50 URLs and returns classification data.
   ```
 
 ### 10. Bulk URL Classification Update
-Bulk updates URL classification data.
+Bulk updates URL classification data. Accepts a dictionary of up to 10 URLs.
 
 - **Endpoint**: `POST /wvb/console/urls/update`
 - **Auth**: `Authorization: Bearer your-oauth-token`
 - **Request (JSON)**:
   ```json
   {
-    "url": "https://example.com",
-    "data": {"cat1": 1, "age_group": 13}
+    "example.com": {"cat1": 1, "cat2": 0, "cat3": 0, "age_group": 13},
+    "example2.com": {"cat1": 2, "cat2": 0, "cat3": 0, "age_group": 18}
   }
   ```
 - **Response (JSON)**:
