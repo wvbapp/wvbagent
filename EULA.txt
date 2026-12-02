@@ -4,7 +4,7 @@ IMPORTANT: PLEASE READ THIS AGREEMENT CAREFULLY BEFORE DOWNLOADING, INSTALLING,
 OR USING THIS SOFTWARE.
 
 This End User License Agreement ("Agreement") is a legally binding contract 
-between you (the "End User", either an individual or a single family household) 
+between you (the "End User", either an individual, a family, or a business/organizational entity) 
 and the independent, individual software developer ("Developer", "Owner", 
 "Licensor") governing your use of the compiled binary application provided 
 herewith ("Software").
@@ -20,12 +20,7 @@ documentation, updates, and modified versions provided to you by the Developer.
 capable of running the Software.
 
 2. ELIGIBILITY AND INTENDED USE
-Personal and Family Use Only: This Software is intended solely for individual, 
-personal, or family household purposes.
-Business Restriction: Commercial, business, corporate, or institutional users 
-are strictly prohibited from installing or using this Software. Business users 
-must contact the Developer directly to obtain explicit written permission and a 
-separate commercial license prior to any use.
+Intended Use: This Software is intended for individual, personal, family, and business/organizational use.
 
 3. GRANT OF LICENSE
 Subject to your absolute compliance with the terms of this Agreement, the 
