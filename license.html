@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>WiseWeb — Instant 30-Day Trial License</title>
+        <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+        <style>
+            body {
+                font-family: system-ui, -apple-system, sans-serif;
+                background: #0f172a;
+                color: #f8fafc;
+                padding: 2rem 1rem;
+                margin: 0;
+            }
+            .card {
+                max-width: 520px;
+                margin: 0 auto;
+                background: #1e293b;
+                padding: 2rem;
+                border-radius: 12px;
+                box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+            }
+            h1 {
+                font-size: 1.4rem;
+                margin-top: 0;
+            }
+            p.sub {
+                color: #cbd5e1;
+                font-size: 0.95rem;
+                line-height: 1.45;
+            }
+            label {
+                display: block;
+                margin-top: 1rem;
+                font-weight: 600;
+                font-size: 0.9rem;
+            }
+            textarea,
+            select,
+            input {
+                width: 100%;
+                margin-top: 0.4rem;
+                padding: 0.65rem;
+                border-radius: 8px;
+                border: 1px solid #334155;
+                background: #0f172a;
+                color: #f8fafc;
+                box-sizing: border-box;
+                font-family: inherit;
+                font-size: 0.95rem;
+            }
+            textarea:focus,
+            select:focus,
+            input:focus {
+                outline: 2px solid #2563eb;
+                border-color: transparent;
+            }
+            .turnstile-wrap {
+                margin-top: 1.1rem;
+            }
+            button {
+                margin-top: 1.1rem;
+                width: 100%;
+                padding: 0.8rem;
+                background: #2563eb;
+                color: #ffffff;
+                border: none;
+                border-radius: 8px;
+                font-weight: 600;
+                font-size: 1rem;
+                cursor: pointer;
+            }
+            button:hover {
+                background: #1d4ed8;
+            }
+            button:disabled {
+                opacity: 0.6;
+                cursor: not-allowed;
+            }
+            .result {
+                display: none;
+                margin-top: 1.5rem;
+                padding: 1rem;
+                background: #0f172a;
+                border: 1px solid #22c55e;
+                border-radius: 8px;
+            }
+            .result-meta {
+                font-size: 0.85rem;
+                color: #86efac;
+                margin: 0.35rem 0 0.6rem;
+            }
+            .copy-btn {
+                background: #16a34a;
+                margin-top: 0.6rem;
+            }
+            .copy-btn:hover {
+                background: #15803d;
+            }
+            .note {
+                font-size: 0.8rem;
+                color: #94a3b8;
+                margin-top: 1.1rem;
+                line-height: 1.45;
+            }
+            .error {
+                color: #f87171;
+                margin-top: 0.75rem;
+                font-size: 0.9rem;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="card">
+            <h1>Get Your Free 30-Day WiseWeb Pro Trial</h1>
+            <p class="sub">Generate an offline license key tied to your installation UUID—no cloud tracking.</p>
+
+            <label for="reqCode">Extension Request Code *</label>
+            <textarea id="reqCode" rows="3" placeholder="Paste your WiseWeb request code here..."></textarea>
+
+            <label for="useCase">How are you using WiseWeb? *</label>
+            <select id="useCase">
+                <option value="">-- Select primary use case --</option>
+                <option value="family">Family & Kids' Safe Browsing</option>
+                <option value="smb">Small Business / School / Team IT</option>
+                <option value="personal">Personal Focus & Anti-Scrolling</option>
+                <option value="developer">Developer / Local AI (Ollama / Agent API)</option>
+            </select>
+
+            <label for="email">Email (Optional — for key recovery & v1.0 updates)</label>
+            <input type="email" id="email" placeholder="you@example.com" />
+
+            <div class="turnstile-wrap">
+                <div class="cf-turnstile" data-sitekey="0x4AAAAAAGlBrYm0hPlNzQsP" data-theme="dark"></div>
+            </div>
+
+            <button id="submitBtn" onclick="requestLicense()">Generate Trial License Key</button>
+            <div id="errorMsg" class="error"></div>
+
+            <div id="resultBox" class="result">
+                <strong>Your Offline License Key:</strong>
+                <div id="resultMeta" class="result-meta"></div>
+                <textarea id="licenseOutput" rows="4" readonly></textarea>
+                <button type="button" id="copyBtn" class="copy-btn" onclick="copyKey()">Copy License Key</button>
+            </div>
+
+            <p class="note">
+                Privacy note: Your installation UUID and optional email are used solely to issue and recover your
+                software license—never linked to your browsing history.
+            </p>
+        </div>
+
+        <script>
+            const WORKER_URL = "https://wiseweb-license.webvisitingbreaker.workers.dev";
+
+            const params = new URLSearchParams(window.location.search);
+            if (params.get("req")) {
+                document.getElementById("reqCode").value = params.get("req");
+            }
+
+            async function requestLicense() {
+                const reqCode = document.getElementById("reqCode").value.trim();
+                const useCase = document.getElementById("useCase").value;
+                const email = document.getElementById("email").value.trim();
+                const turnstileInput = document.querySelector('[name="cf-turnstile-response"]');
+                const turnstileToken = turnstileInput ? turnstileInput.value : "";
+                const errEl = document.getElementById("errorMsg");
+                const btn = document.getElementById("submitBtn");
+
+                errEl.textContent = "";
+                if (!reqCode || !useCase) {
+                    errEl.textContent = "Please provide your request code and select a primary use case.";
+                    return;
+                }
+                if (!turnstileToken) {
+                    errEl.textContent = "Please complete the verification check first.";
+                    return;
+                }
+
+                btn.disabled = true;
+                btn.textContent = "Generating...";
+
+                try {
+                    const res = await fetch(WORKER_URL, {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({ reqCode, useCase, email, turnstileToken }),
+                    });
+                    const data = await res.json();
+                    if (!res.ok) throw new Error(data.error || "Failed to generate license.");
+
+                    document.getElementById("licenseOutput").value = data.licenseKey;
+                    const expiryDate = data.expiresAt ? new Date(data.expiresAt).toLocaleDateString() : "";
+                    document.getElementById("resultMeta").textContent = data.reissued
+                        ? `Existing trial key retrieved (valid until ${expiryDate}).`
+                        : `New 30-day trial activated (valid until ${expiryDate}).`;
+                    document.getElementById("resultBox").style.display = "block";
+                } catch (err) {
+                    errEl.textContent = err.message;
+                    if (window.turnstile) window.turnstile.reset();
+                } finally {
+                    btn.disabled = false;
+                    btn.textContent = "Generate Trial License Key";
+                }
+            }
+
+            async function copyKey() {
+                const out = document.getElementById("licenseOutput");
+                const copyBtn = document.getElementById("copyBtn");
+                out.select();
+                await navigator.clipboard.writeText(out.value);
+                copyBtn.textContent = "Copied!";
+                setTimeout(() => {
+                    copyBtn.textContent = "Copy License Key";
+                }, 2000);
+            }
+        </script>
+    </body>
+</html>
