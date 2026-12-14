@@ -4,8 +4,27 @@
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <title>WiseWeb — Instant 30-Day Trial License</title>
+        <link rel="icon" href="clb_address.jpg" type="image/jpeg" />
         <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
         <style>
+            .header-nav {
+                display: flex;
+                align-items: center;
+                gap: 12px;
+                margin-bottom: 2rem;
+                padding-bottom: 1rem;
+                border-bottom: 1px solid #334155;
+            }
+            .brand {
+                font-weight: 700;
+                color: #f8fafc;
+                text-decoration: none;
+                display: flex;
+                align-items: center;
+                gap: 8px;
+            }
+            .logo-img { height: 32px; width: auto; border-radius: 4px; }
+            .back-link { color: #cbd5e1; text-decoration: none; font-size: 0.9rem; margin-left: auto; }
             body {
                 font-family: system-ui, -apple-system, sans-serif;
                 background: #0f172a;
@@ -21,12 +40,17 @@
                 border-radius: 12px;
                 box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
             }
-            h1 {
-                font-size: 1.4rem;
-                margin-top: 0;
-            }
-            p.sub {
-                color: #cbd5e1;
+    ...
+        </style>
+    </head>
+    <body>
+        <div class="card">
+            <div class="header-nav">
+                <a class="brand" href="index.html"><img src="clb_logo.jpg" alt="Carelum Lab Logo" class="logo-img" /> WiseWeb</a>
+                <a class="back-link" href="index.html">← Back</a>
+            </div>
+            <h1>Get Your Free 30-Day WiseWeb Pro Trial</h1>
+
                 font-size: 0.95rem;
                 line-height: 1.45;
             }
