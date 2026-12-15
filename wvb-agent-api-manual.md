@@ -1,6 +1,6 @@
 # WVB Agent API Manual
 
-The Web Visiting Breaker (WVB) Agent is the intelligence and management backend for the WVB web filtering system. It provides essential services including AI-powered website classification, centralized policy management, and connectivity for WiseWeb browser extension clients. By running locally, it ensures that your browsing history and management data remain on your device, prioritizing privacy. This manual provides technical documentation for the WVB Agent's OAuth-supported API endpoints. These endpoints allow administrators to manage plugin configurations, retrieve logs, and integrate with the WVB system securely.
+The Web Vibe Breaker (WVB) Agent is the intelligence and management backend for the WVB web filtering system. It provides essential services including AI-powered website classification, centralized policy management, and connectivity for WiseWeb browser extension clients. By running locally, it ensures that your browsing history and management data remain on your device, prioritizing privacy. This manual provides technical documentation for the WVB Agent's OAuth-supported API endpoints. These endpoints allow administrators to manage plugin configurations, retrieve logs, and integrate with the WVB system securely.
 
 ## API Summary
 

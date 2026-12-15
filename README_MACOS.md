@@ -23,7 +23,7 @@ The WVB Agent is distributed as a self-signed macOS Package (`.pkg`).
 The WVB Agent works in conjunction with a browser extension.
 
 ### Chrome & Microsoft Edge
-1.  Visit the **[Web Visiting Breaker on Chrome Web Store](https://chromewebstore.google.com/detail/njcdfejenjdfenjhakieaagmeobbdime?utm_source=item-share-cb)**.
+1.  Visit the **[WiseWeb on Chrome Web Store](https://chromewebstore.google.com/detail/njcdfejenjdfenjhakieaagmeobbdime?utm_source=item-share-cb)**.
 2.  Click **Add to Chrome** (or **Add to Edge**).
 3.  (Optional but Recommended): In the extension's **Details**, toggle **Allow in Incognito**.
 

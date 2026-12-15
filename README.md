@@ -1,8 +1,8 @@
 # WVB Agent: AI-Powered Parental Control & Web Security
 
-Welcome to Web Visiting Breaker Agent (WVB Agent), a privacy-first web filtering system for parental control, productivity, and web security.
+Welcome to Web Vibe Breaker Agent (WVB Agent), a privacy-first web filtering system for parental control, productivity, and web security.
 
-WVB Agent provides **AI-powered website classification, management services, and multi-client connectivity** for Web Visiting Breaker: WiseWeb, the browser extension that enforces web access policies on users' devices. It supports configurable AI providers, including local AI models, so users can choose where website classification takes place.
+WVB Agent provides **AI-powered website classification, management services, and multi-client connectivity** for WiseWeb, the browser extension that enforces web access policies on users' devices. It supports configurable AI providers, including local AI models, so users can choose where website classification takes place.
 
 The system is designed to operate locally and can be used as a standalone web-filtering solution or together with WVB Agent for AI-powered classification and centralized management.
 
@@ -10,7 +10,7 @@ The system is designed to operate locally and can be used as a standalone web-fi
 
 ## 1. What is WVB Agent?
 
-WVB Agent is the **intelligence and management backend** for the Web Visiting Breaker system. It runs as a background service on your computer and provides:
+WVB Agent is the **intelligence and management backend** for the WebWise . It runs as a background service on your computer and provides:
 
 * **AI-Powered Website Classification:** Analyze and classify new and unknown websites using configurable AI models, including local models.
 * **Management Services:** Provide APIs and services for managing connected WiseWeb browser extensions and their configurations.
@@ -27,7 +27,7 @@ The system consists of two parts that can be either used independently or used t
 
 1. **WVB Agent (Backend):** A background service that provides AI classification, management APIs, database services, and connectivity for multiple WiseWeb clients.
 
-2. **Web Visiting Breaker: WiseWeb (Browser Extension):** A browser extension for Chrome and Edge, with Safari support under development, which acts as the **Enforcer**. WiseWeb contains the policy engine and makes the final decision about whether a website should be allowed or blocked.
+2. **WiseWeb (Browser Extension):** A browser extension for Chrome and Edge, with Safari support under development, which acts as the **Enforcer**. WiseWeb contains the policy engine and makes the final decision about whether a website should be allowed or blocked.
 
 ### Independent Operation
 
@@ -114,14 +114,16 @@ The Console allows you to:
 
 ### Administrator Credentials
 
-The initial administrator credentials are:
+Upon first installation, the agent requires a secure initial setup. You will be prompted to initialize your administrator credentials (username and password) using a one-time setup token generated in the agent logs.
 
-* **Username:** `wvbadmin`
-* **Password:** `wvbadmin123`
+1.  Start the agent.
+2.  Locate the Setup Token in the agent's output:
+    *   **MacOS / Windows**: Look for the token printed directly in your application console or terminal output.
+    *   **Docker**: Check the agent log file at `/data/agent.log` or by running `docker logs <container_name_or_id>`.
+3.  Navigate to the local management console in your browser.
+4.  Complete the setup form using the token and your desired credentials.
 
-For security, change the administrator password after the initial login.
-
-The administrator password is primarily intended to protect policy and management settings from unauthorized changes by other users of the device.
+For security, keep your credentials confidential and change them periodically via the "Change Credentials" section in the Management Console.
 
 ---
 
@@ -173,17 +175,21 @@ The **WiseWeb browser extension** is the browser-side Enforcer.
 
 The official extension is available through the Chrome Web Store:
 
-**Web Visiting Breaker: WiseWeb**
+**WiseWeb**
 
 [Chrome Web Store](https://chromewebstore.google.com/detail/njcdfejenjdfenjhakieaagmeobbdime)
 
 ---
 
-## 8. Getting Started: Platform Guides
+## 8. Getting Started: Platform Guides & Docker Deployment
+
+WVB Agent is available as pre-built native packages for macOS (`.pkg`) and Windows (`.msi`), as well as an official containerized Docker image.
+
+### Desktop Installers
 
 WVB Agent installers for macOS (`.pkg`) and Windows (`.msi`) are available in Releases.
 
-### Installation Security
+#### Installation Security
 
 Because the WVB Agent installers are currently self-signed, your operating system may display a security warning during installation, such as "Unidentified Developer" or a Windows SmartScreen warning.
 
@@ -191,6 +197,38 @@ Please refer to the platform guides for instructions:
 
 * **macOS:** [README_MACOS.md](./README_MACOS.md)
 * **Windows:** [README_WINDOWS.md](./README_WINDOWS.md)
+
+### Docker Deployment (Official Container Image)
+
+The official compiled binary image is published to GitHub Container Registry (GHCR):
+
+```bash
+docker pull --platform linux/amd64 ghcr.io/wvbapp/wvbagent:latest
+```
+
+#### Running the Container with Persistent Storage
+
+```bash
+docker run -d \
+  --name wvbagent \
+  --platform linux/amd64 \
+  -p 8051:8051 \
+  -p 8443:8443 \
+  -p 8445:8445 \
+  -p 8447:8447 \
+  -v $(pwd)/data:/data \
+  --shm-size=2g \
+  -e SMTP_USER=$SMTP_USER -e SMTP_PASSWORD=$SMTP_PASSWORD -e SMTP_PORT=$SMTP_PORT -e SMTP_HOST=$SMTP_HOST \
+  ghcr.io/wvbapp/wvbagent:latest
+```
+
+> **Note for Apple Silicon (M-series Mac) users:** The image is built for `linux/amd64`. Docker Desktop for Mac automatically runs it via Rosetta 2 emulation when specifying `--platform linux/amd64`.
+
+* **Administrator Setup Token:** Check the container logs upon first startup to retrieve your one-time setup token:
+  ```bash
+  docker logs wvbagent
+  ```
+* **Access Console:** Open `http://localhost:8051/wvb/console` in your browser to complete initial administrator setup.
 
 ---
 
@@ -315,19 +353,58 @@ The **WiseWeb policy engine always makes the final access decision**.
 
 ---
 
-## 14. Database Verification
+## 14. Verification & Supply Chain Security
+
+To ensure absolute authenticity and user trust, all official releases (Docker images, database files) are cryptographically signed using the official project public key ([package_public_key.pem](./package_public_key.pem)).
+
+### 14.1 Docker Image & Vulnerability Scan Verification
+
+All official Docker container images published to `ghcr.io/wvbapp/wvbagent` are automatically scanned for CVE security flaws using **Aqua Trivy** and cryptographically signed using **Cosign**.
+
+Anyone can verify the authenticity and certified security audit of the image before running it.
+
+#### 1. Install Cosign (if not installed):
+```bash
+# macOS
+brew install cosign
+
+# Linux
+# See https://docs.sigstore.dev/cosign/system_config/installation/
+```
+
+#### 2. Verify Image Signature:
+Verify that the container image was genuinely built and published by the official maintainer:
+```bash
+cosign verify --key package_public_key.pem ghcr.io/wvbapp/wvbagent:latest
+```
+
+#### 3. Verify Vulnerability Scan Certification (Trivy CVE Audit):
+Verify that the image passed automated vulnerability scanning during the official build:
+```bash
+cosign verify-attestation --key package_public_key.pem --type vuln ghcr.io/wvbapp/wvbagent:latest
+```
+
+To view and inspect the decoded vulnerability audit report:
+```bash
+cosign verify-attestation --key package_public_key.pem --type vuln ghcr.io/wvbapp/wvbagent:latest \
+  | jq -r '.payload' | base64 -d | jq .
+```
+
+---
+
+### 14.2 Database Verification
 
 A database file (`urldb-1k.db`) containing 1,000 pre-classified URLs and category definitions is provided with the system.
 
 The database includes a digital signature that can be verified using the included tools and `package_public_key.pem`.
 
-### macOS
+#### macOS
 
 ```bash
 ./scripts/verify_macos.sh urldb-1k.db package_public_key.pem
 ```
 
-### Windows
+#### Windows
 
 ```powershell
 .\winscripts\verify_windows.ps1 -PackageFile urldb-1k.db -PublicKeyFile package_public_key.pem
