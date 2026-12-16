@@ -6,414 +6,54 @@
   <title>WiseWeb for Teams | Zero-Telemetry Web Filtering &amp; AI Phishing Protection</title>
   <meta name="description" content="Protect your SMB from zero-day phishing, scam domains, and distractions without routing browsing data through a third-party cloud proxy. Deploy silently via Google Workspace or Intune." />
   <style>
-    :root { --primary: #2563eb; --dark: #0f172a; --text: #334155; --text-light: #64748b; --bg: #f8fafc; --card: #ffffff; --border: #e2e8f0; --bg-secondary: #f1f5f9; }
+    :root { --primary: #2563eb; --dark: #0f172a; --text: #334155; --bg: #f8fafc; --card: #ffffff; --border: #e2e8f0; }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background-color: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-      -webkit-font-smoothing: antialiased;
-    }
-    a { color: var(--primary); text-decoration: none; }
-    /* Buttons */
-    .btn {
-      display: inline-block;
-      padding: 12px 24px;
-      border-radius: 8px;
-      font-size: 14px;
-      font-weight: 600;
-      text-align: center;
-      cursor: pointer;
-      transition: background-color 0.2s, border-color 0.2s;
-    }
-    .btn-primary {
-      background-color: var(--primary);
-      color: #ffffff;
-      border: 1px solid var(--primary);
-    }
-    .btn-primary:hover { background-color: #1d4ed8; }
-    .btn-secondary {
-      background-color: var(--card);
-      color: var(--dark);
-      border: 1px solid var(--border);
-    }
-    .btn-secondary:hover { background-color: var(--bg-secondary); }
-    .btn-sm { padding: 8px 16px; font-size: 12px; }
-    .btn-block { display: block; width: 100%; }
-
-    /* Header */
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      background-color: var(--card);
-      border-bottom: 1px solid var(--border);
-      backdrop-filter: blur(8px);
-    }
-    .nav-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      height: 68px;
-    }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      font-weight: 700;
-      font-size: 18px;
-      color: var(--dark);
-    }
-    .brand-badge {
-      width: 32px;
-      height: 32px;
-      border-radius: 6px;
-      background: var(--primary);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 15px;
-      font-weight: 800;
-      color: #fff;
-    }
-    .brand span { color: var(--text-light); font-weight: 400; }
-    .nav-links {
-      display: flex;
-      gap: 28px;
-      font-size: 14px;
-      color: var(--text);
-    }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: var(--text); background: var(--bg); line-height: 1.6; }
+    header { background: var(--card); border-bottom: 1px solid var(--border); padding: 1rem 1.5rem; position: sticky; top: 0; z-index: 50; }
+    .container { max-width: 960px; margin: 0 auto; }
+    .nav-inner { display: flex; justify-content: space-between; align-items: center; }
+    .logo { font-weight: 700; font-size: 1.2rem; color: var(--dark); text-decoration: none; display: flex; align-items: center; }
+    .logo-img { height: 40px; width: auto; margin-right: 8px; border-radius: 4px; }
+    .nav-links { display: flex; gap: 1rem; align-items: center; }
+    .nav-links a { text-decoration: none; color: var(--text); font-size: 0.95rem; }
     .nav-links a:hover { color: var(--primary); }
-    .nav-actions { display: flex; gap: 12px; align-items: center; }
-
-    /* Hero */
-    .hero {
-      padding: 88px 0 80px;
-      text-align: center;
-      border-bottom: 1px solid var(--border);
-    }
-    .pill {
-      display: inline-block;
-      padding: 4px 14px;
-      border-radius: 9999px;
-      background-color: #dbeafe;
-      border: 1px solid #bfdbfe;
-      color: var(--primary);
-      font-size: 12px;
-      font-weight: 600;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      margin-bottom: 24px;
-    }
-    .hero h1 {
-      max-width: 860px;
-      margin: 0 auto;
-      font-size: clamp(32px, 5vw, 56px);
-      font-weight: 800;
-      line-height: 1.15;
-      letter-spacing: -0.02em;
-      color: var(--dark);
-    }
-    .hero p.lead {
-      max-width: 680px;
-      margin: 24px auto 0;
-      font-size: 18px;
-      color: var(--text-light);
-    }
-    .hero-cta {
-      margin-top: 36px;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 16px;
-    }
-    .hero-sub {
-      margin-top: 18px;
-      font-size: 12px;
-      color: var(--text-light);
-    }
-
-    /* Sections */
-    .section {
-      padding: 80px 0;
-      border-bottom: 1px solid var(--border);
-    }
-    .section-alt { background-color: var(--bg-secondary); }
-    .section-header {
-      text-align: center;
-      max-width: 680px;
-      margin: 0 auto 56px;
-    }
-    .section-header h2 {
-      font-size: clamp(26px, 3.5vw, 36px);
-      font-weight: 700;
-      letter-spacing: -0.015em;
-      color: var(--dark);
-    }
-    .section-header p {
-      margin-top: 12px;
-      color: var(--text-light);
-      font-size: 16px;
-    }
-
-    /* Grids */
-    .grid-4 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 24px;
-    }
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 24px;
-    }
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
-      gap: 48px;
-      align-items: center;
-    }
-    .card {
-      background-color: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 28px;
-    }
-    .card-featured {
-      background-color: var(--card);
-      border: 2px solid var(--primary);
-      position: relative;
-    }
-    .badge-popular {
-      position: absolute;
-      top: -12px;
-      right: 20px;
-      background-color: var(--primary);
-      color: #ffffff;
-      font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      padding: 3px 10px;
-      border-radius: 9999px;
-    }
-    .icon-box {
-      width: 40px;
-      height: 40px;
-      border-radius: 10px;
-      background-color: #dbeafe;
-      color: var(--primary);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 700;
-      margin-bottom: 16px;
-    }
-    .card h3 {
-      font-size: 18px;
-      font-weight: 600;
-      margin-bottom: 8px;
-      color: var(--dark);
-    }
-    .card p {
-      font-size: 14px;
-      color: var(--text-light);
-    }
-
-    /* Deployment Steps */
-    .eyebrow {
-      font-size: 12px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--primary);
-    }
-    .deploy-title {
-      font-size: 30px;
-      font-weight: 700;
-      margin-top: 8px;
-      line-height: 1.25;
-      color: var(--dark);
-    }
-    .deploy-desc {
-      margin-top: 14px;
-      color: var(--text-light);
-      font-size: 15px;
-    }
-    code.inline {
-      background-color: #f1f5f9;
-      color: var(--primary);
-      padding: 2px 6px;
-      border-radius: 4px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 12px;
-    }
-    .steps {
-      list-style: none;
-      margin-top: 28px;
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
-    }
-    .steps li {
-      display: flex;
-      gap: 14px;
-      font-size: 14px;
-      color: var(--text);
-    }
-    .step-num {
-      flex-shrink: 0;
-      width: 24px;
-      height: 24px;
-      border-radius: 9999px;
-      background-color: var(--primary);
-      color: #ffffff;
-      font-size: 12px;
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-top: 2px;
-    }
-
-    /* Code Window */
-    .code-window {
-      background-color: #ffffff;
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 24px;
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.05);
-    }
-    .code-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 12px;
-      margin-bottom: 16px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 12px;
-      color: var(--text-light);
-    }
-    .copy-btn {
-      background-color: var(--bg-secondary);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 4px 10px;
-      font-size: 12px;
-      cursor: pointer;
-    }
-    .copy-btn:hover { background-color: #e2e8f0; }
-    pre#policyJson {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 13px;
-      color: var(--text);
-      overflow-x: auto;
-      line-height: 1.55;
-    }
-
-    /* Pricing */
-    .pricing-card {
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-    .price-sub {
-      font-size: 12px;
-      color: var(--text-light);
-    }
-    .price-row {
-      margin: 20px 0;
-      display: flex;
-      align-items: baseline;
-      gap: 4px;
-    }
-    .price-amount {
-      font-size: 38px;
-      font-weight: 800;
-      color: var(--dark);
-    }
-    .price-period {
-      font-size: 13px;
-      color: var(--text-light);
-    }
-    .feature-list {
-      list-style: none;
-      margin-bottom: 28px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      font-size: 14px;
-      color: var(--text);
-    }
-
-    /* CTA Banner */
-    .cta-box {
-      background-color: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 24px;
-      padding: 56px 32px;
-      text-align: center;
-    }
-    .cta-box h2 {
-      font-size: clamp(24px, 3.5vw, 34px);
-      font-weight: 700;
-      color: var(--dark);
-    }
-    .cta-box p {
-      max-width: 580px;
-      margin: 16px auto 32px;
-      color: var(--text-light);
-      font-size: 16px;
-    }
-
-    /* Footer */
-    footer {
-      border-top: 1px solid var(--border);
-      padding: 36px 0;
-      font-size: 12px;
-      color: var(--text-light);
-    }
-    .footer-inner {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 16px;
-    }
-    .footer-links {
-      display: flex;
-      gap: 24px;
-    }
-    .footer-links a:hover { color: #cbd5e1; }
-
+    .btn { display: inline-block; background: var(--primary); color: #fff; font-weight: 600; padding: 0.85rem 1.75rem; border-radius: 8px; text-decoration: none; font-size: 0.9rem; }
+    .btn-secondary { background: var(--card); color: var(--dark); border: 1px solid var(--border); }
+    
     @media (max-width: 768px) {
       .nav-links { display: none; }
-      .hero { padding: 64px 0; }
-      .section { padding: 60px 0; }
+      .hero-cta { flex-direction: column; }
     }
+
+    .section { padding: 3rem 1.5rem; max-width: 960px; margin: 0 auto; }
+    .section-alt { background: #f1f5f9; }
+    .hero { text-align: center; padding: 4rem 1.5rem; }
+    .pill { display: inline-block; background: #dbeafe; color: var(--primary); font-size: 0.85rem; font-weight: 600; padding: 0.3rem 0.8rem; border-radius: 999px; margin-bottom: 1rem; }
+    h1 { font-size: 2.5rem; color: var(--dark); line-height: 1.2; margin-bottom: 1rem; }
+    .lead { font-size: 1.15rem; color: var(--text); max-width: 700px; margin: 0 auto 2rem; }
+    .grid-4, .grid-3, .grid-2 { display: grid; gap: 1.5rem; margin-top: 2rem; }
+    .grid-4 { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+    .grid-2 { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 1.5rem; }
+    footer { border-top: 1px solid var(--border); text-align: center; padding: 2rem 1.5rem; margin-top: 4rem; font-size: 0.9rem; }
+    .footer-inner { display: flex; justify-content: space-between; align-items: center; max-width: 960px; margin: 0 auto; }
   </style>
 </head>
 <body>
 
   <header>
     <div class="container nav-inner">
-      <a href="/" class="brand">
-        <div class="brand-badge">W</div>
-        <div>Carelum Lab <span>| WiseWeb</span></div>
-      </a>
+      <a href="/" class="logo"><img src="clb_logo.jpg" alt="Logo" class="logo-img"> Carelum Lab | WiseWeb</a>
       <nav class="nav-links">
         <a href="/">Personal &amp; Family</a>
         <a href="#features">Why WiseWeb</a>
         <a href="#deployment">MDM Setup</a>
         <a href="#pricing">Team Pricing</a>
       </nav>
-      <div class="nav-actions">
-        <a href="#pricing" class="btn btn-secondary btn-sm">Free Extension</a>
-        <a href="#trial" class="btn btn-primary btn-sm">30-Day Team Trial</a>
+      <div class="nav-links">
+        <a href="#pricing" class="btn btn-secondary">Free Extension</a>
+        <a href="#trial" class="btn btn-secondary">30-Day Team Trial</a>
       </div>
     </div>
   </header>
@@ -426,43 +66,32 @@
         <p class="lead">
           Enforce workplace compliance and focus schedules with 100% local privacy. Manage AI-powered filtering and site access policies across your team without routing browsing data through a third-party cloud proxy. Deploy silently via Google Workspace or Intune.
         </p>
-        <div class="hero-cta">
+        <div class="grid-2" style="max-width: 600px; margin: 0 auto;">
           <a href="#trial" class="btn btn-primary">Generate Free 30-Day Team License</a>
           <a href="#deployment" class="btn btn-secondary">Explore Self-Hosted WVB Agent</a>
         </div>
-        <p class="hero-sub">
-          Supports Chrome, Edge &amp; Chromium • Local Ollama or BYO API Key (OpenAI, Gemini, Anthropic) • Zero Vendor Telemetry
-        </p>
       </div>
     </section>
 
     <section id="features" class="section">
       <div class="container">
-        <div class="section-header">
-          <h2>Enterprise Security Without Cloud Surveillance</h2>
-          <p>Built for privacy-sensitive teams that want browser-level protection without $20/seat proxy appliances.</p>
-        </div>
-
+        <h2 style="text-align: center;">Enterprise Security Without Cloud Surveillance</h2>
         <div class="grid-4">
           <div class="card">
-            <div class="icon-box">01</div>
             <h3>Zero Data Liability</h3>
-            <p>Browsing logs never touch Carelum Lab servers. Policy enforcement, AI classification, and reports stay 100% on your endpoints and your own server.</p>
+            <p>Browsing logs never touch Carelum Lab servers. Policy enforcement and reports stay 100% on your endpoints.</p>
           </div>
           <div class="card">
-            <div class="icon-box">02</div>
             <h3>Real-Time AI Threat Filter</h3>
-            <p>Static blocklists miss brand-new phishing links. WVB Agent classifies uncategorized domains in real time using local Ollama or your corporate LLM API key.</p>
+            <p>WVB Agent classifies uncategorized domains in real time using local Ollama or your corporate LLM API key.</p>
           </div>
           <div class="card">
-            <div class="icon-box">03</div>
             <h3>5-Minute MDM Rollout</h3>
-            <p>No kernel drivers or VPN bottlenecks. Force-install and configure silently across Chrome and Edge via Google Workspace, Intune, or Jamf.</p>
+            <p>Force-install and configure silently across Chrome and Edge via Google Workspace, Intune, or Jamf.</p>
           </div>
           <div class="card">
-            <div class="icon-box">04</div>
             <h3>Automated PDF Reports</h3>
-            <p>Receive scheduled summaries of blocked phishing attempts, policy hits, and risk scores directly from your self-hosted WVB Agent.</p>
+            <p>Receive scheduled summaries of policy hits directly from your self-hosted WVB Agent.</p>
           </div>
         </div>
       </div>
@@ -470,155 +99,38 @@
 
     <section id="deployment" class="section section-alt">
       <div class="container">
+        <h2>Deploy Across 100+ Browsers in 4 Steps</h2>
         <div class="grid-2">
-          <div>
-            <span class="eyebrow">Frictionless Deployment</span>
-            <h2 class="deploy-title">Deploy Across 100+ Browsers in 4 Steps</h2>
-            <p class="deploy-desc">
-              WiseWeb uses native Chrome Enterprise Managed Storage (<code class="inline">storage.managed</code>). Push your configuration once—employees cannot disable or tamper with managed policies.
-            </p>
-            <ol class="steps">
-              <li>
-                <span class="step-num">1</span>
-                <span><strong>Spin up WVB Agent:</strong> Run the lightweight container on your internal server or private VPC.</span>
-              </li>
-              <li>
-                <span class="step-num">2</span>
-                <span><strong>Connect Your AI Provider:</strong> Point WVB Agent to a local Ollama instance (air-gapped) or your corporate OpenAI / Gemini / Anthropic key.</span>
-              </li>
-              <li>
-                <span class="step-num">3</span>
-                <span><strong>Push Extension via MDM:</strong> Add Extension ID <code class="inline">njcdfejenjdfenjhakieaagmeobbdime</code> to your Workspace or Intune force-install list.</span>
-              </li>
-              <li>
-                <span class="step-num">4</span>
-                <span><strong>Apply Managed JSON Policy:</strong> Paste the configuration JSON into your MDM console to lock policies centrally.</span>
-              </li>
+          <div class="card">
+            <p>WiseWeb uses native Chrome Enterprise Managed Storage (<code style="background: #e2e8f0; padding: 2px 4px; border-radius: 4px;">storage.managed</code>). Push your configuration once—employees cannot tamper with managed policies.</p>
+            <ol style="margin-top: 1rem; padding-left: 1.5rem;">
+              <li><strong>Spin up WVB Agent:</strong> Run the container on your server or VPC.</li>
+              <li><strong>Connect Your AI Provider:</strong> Point to Ollama or OpenAI/Gemini/Anthropic key.</li>
+              <li><strong>Push Extension via MDM:</strong> Force-install extension ID <code>njcdfejenjdfenjhakieaagmeobbdime</code>.</li>
+              <li><strong>Apply Managed JSON:</strong> Lock policies centrally.</li>
             </ol>
           </div>
-
-          <div class="code-window">
-            <div class="code-header">
-              <span>Google Workspace / Intune Managed Policy (JSON)</span>
-              <button type="button" class="copy-btn" id="copyBtn" onclick="copyPolicy()">Copy JSON</button>
-            </div>
-            <pre id="policyJson">{
+          <div class="card">
+            <h3>Configuration Example</h3>
+            <pre style="background: #f8fafc; padding: 1rem; border-radius: 8px; overflow-x: auto;">{
   "autopilot_enable": true,
-  "autopilot_server": "https://wvb-agent.corp.internal:8443",
   "safe_search": "enabled",
-  "default_action": "block"
+  "default_action": "block",
+  "autopilot_server": "https://wvb-agent.corp.internal:8443"
 }</pre>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="section">
+    <section id="pricing" class="section">
       <div class="container">
-        <div class="grid-3">
-          <div class="card">
-            <h3>Legal, Finance &amp; Healthcare</h3>
-            <p>Meet strict client confidentiality and data-residency expectations without routing traffic through a third-party cloud proxy.</p>
-          </div>
-          <div class="card">
-            <h3>Startups &amp; Engineering Teams</h3>
-            <p>Lightweight browser-level phishing defense that won't slow down developer workflows, local containers, or VPNs.</p>
-          </div>
-          <div class="card">
-            <h3>Managed Service Providers (MSPs)</h3>
-            <p>Manage multi-tenant browser policies across multiple SMB clients from one unified dashboard with zero vendor data exposure.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="pricing" class="section section-alt">
-      <div class="container">
-        <div class="section-header">
-          <h2>Simple, Predictable Team Pricing</h2>
-          <p>Bring your own Ollama hardware or corporate LLM API key—no per-token markups or surprise bandwidth fees.</p>
-        </div>
-
+        <h2>Simple, Predictable Team Pricing</h2>
         <div class="grid-4">
-          <div class="card pricing-card">
-            <div>
-              <h3>Individual</h3>
-              <div class="price-sub">For end users &amp; IT evaluation</div>
-              <div class="price-row">
-                <span class="price-amount">$0</span>
-                <span class="price-period">/ Free for trial now</span>
-              </div>
-              <ul class="feature-list">
-                <li>✓ Standalone Chrome/Edge extension</li>
-                <li>✓ Local block/allow lists &amp; schedules</li>
-                <li>✓ SafeSearch &amp; Restricted Mode lock</li>
-                <li>✓ 100% local privacy dashboard</li>
-              </ul>
-            </div>
-            <a href="https://chromewebstore.google.com/detail/njcdfejenjdfenjhakieaagmeobbdime" class="btn btn-secondary btn-sm btn-block">Install Free Extension</a>
-          </div>
-
-          <div class="card card-featured pricing-card">
-            <span class="badge-popular">Most Popular</span>
-            <div>
-              <h3>Team Starter</h3>
-              <div class="price-sub">Up to 25 managed seats</div>
-              <div class="price-row" style="font-size: 1.25rem; font-weight: 600; color: var(--primary);">Contact for Pilot Program</div>
-              <ul class="feature-list">
-                <li>✓ Self-hosted WVB Agent license</li>
-                <li>✓ Real-time AI phishing &amp; site filter</li>
-                <li>✓ Central multi-browser console</li>
-                <li>✓ Google Workspace &amp; Intune MDM</li>
-                <li>✓ Automated PDF risk reports</li>
-              </ul>
-            </div>
-            <a href="mailto:support@carelumlab.com?subject=WiseWeb%20Pilot%20Inquiry" class="btn btn-primary btn-sm btn-block">Request Pilot Access</a>
-          </div>
-
-          <div class="card pricing-card">
-            <div>
-              <h3>Business</h3>
-              <div class="price-sub">Up to 100 managed seats</div>
-              <div class="price-row" style="font-size: 1.25rem; font-weight: 600; color: var(--primary);">Contact for Pilot Program</div>
-              <ul class="feature-list">
-                <li>✓ Everything in Team Starter</li>
-                <li>✓ Department/group policy profiles</li>
-                <li>✓ Custom AI classification prompts</li>
-                <li>✓ Priority email &amp; setup support</li>
-              </ul>
-            </div>
-            <a href="mailto:support@carelumlab.com?subject=WiseWeb%20Pilot%20Inquiry" class="btn btn-secondary btn-sm btn-block">Request Pilot Access</a>
-          </div>
-
-          <div class="card pricing-card">
-            <div>
-              <h3>MSP Partner</h3>
-              <div class="price-sub">Up to 10 client orgs (250 seats)</div>
-              <div class="price-row" style="font-size: 1.25rem; font-weight: 600; color: var(--primary);">Contact for Pilot Program</div>
-              <ul class="feature-list">
-                <li>✓ Multi-tenant client management</li>
-                <li>✓ Per-client PDF compliance reports</li>
-                <li>✓ White-label block page option</li>
-                <li>✓ Dedicated partner onboarding</li>
-              </ul>
-            </div>
-            <a href="mailto:support@carelumlab.com?subject=WiseWeb%20MSP%20Partner%20Inquiry" class="btn btn-secondary btn-sm btn-block">Contact Partner Team</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="trial" class="section" style="border-bottom: none;">
-      <div class="container">
-        <div class="cta-box">
-          <h2>Test WiseWeb &amp; WVB Agent Free for 30 Days</h2>
-          <p>
-            Generate an instant offline 30-day team license key on our portal—no credit card required and zero telemetry sent back to Carelum Lab.
-          </p>
-          <div class="hero-cta" style="margin-top: 0;">
-            <a href="https://www.carelumlab.com/license.html" class="btn btn-primary">Open License Portal</a>
-            <a href="mailto:support@carelumlab.com?subject=WiseWeb%20SMB%20Architecture%20Question" class="btn btn-secondary">Talk to Engineering (support@carelumlab.com)</a>
-          </div>
+          <div class="card"><h3>Individual</h3><p>$0 / Free Trial</p></div>
+          <div class="card"><h3>Team Starter</h3><p><a href="mailto:support@carelumlab.com">Contact for Pilot</a><br><small>support@carelumlab.com</small></p></div>
+          <div class="card"><h3>Business</h3><p><a href="mailto:support@carelumlab.com">Contact for Pilot</a><br><small>support@carelumlab.com</small></p></div>
+          <div class="card"><h3>MSP Partner</h3><p><a href="mailto:support@carelumlab.com">Contact for Pilot</a><br><small>support@carelumlab.com</small></p></div>
         </div>
       </div>
     </section>
@@ -626,25 +138,12 @@
 
   <footer>
     <div class="container footer-inner">
-      <p>© 2026 Carelum Lab. Privacy-first software built for individuals, families, and teams.</p>
+      <p>© 2026 Carelum Lab.</p>
       <div class="footer-links">
         <a href="index.html">Home</a>
         <a href="PRIVACY.md">Privacy Policy</a>
-        <a href="EULA.txt">EULA</a>
-        <a href="mailto:support@carelumlab.com">Contact Support</a>
       </div>
     </div>
   </footer>
-
-  <script>
-    function copyPolicy() {
-      var text = document.getElementById('policyJson').innerText;
-      navigator.clipboard.writeText(text).then(function() {
-        var btn = document.getElementById('copyBtn');
-        btn.innerText = 'Copied!';
-        setTimeout(function() { btn.innerText = 'Copy JSON'; }, 2000);
-      });
-    }
-  </script>
 </body>
 </html>
