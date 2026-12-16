@@ -40,11 +40,9 @@ property rights in the Software. The Software is licensed, not sold.
 No Modification: You may not modify, alter, adapt, translate, reverse-engineer, 
 decompile, disassemble, or attempt to derive the underlying logic of the 
 Software binary.
-No Redistribution: You may not redistribute, re-upload, rent, lease, lend, sell, 
-or commercially exploit the binary file for any purpose whatsoever without 
-prior written consent from the Developer. All public downloads must be directed 
-to the official project repository page (e.g., SourceForge or GitHub) hosted 
-by the Developer.
+No Redistribution: You may not redistribute, re-upload, rent, lease, lend, sell, or commercially exploit the binary file for any purpose whatsoever without prior written consent from the Developer. All public downloads must be directed to the official project repository page (e.g., SourceForge or GitHub) hosted by the Developer.
+
+Exception for Managed Service Providers (MSPs): Managed Service Providers (MSPs) are authorized to use, install, and manage the Software on behalf of their clients for the purpose of providing managed IT services, provided that such use is in strict accordance with this Agreement and the client adheres to the same terms of use. This exception does not authorize the resale or sub-licensing of the Software itself, but rather the provision of management services using the Software.
 
 6. PRIVACY AND DATA
 The Software is designed to operate within your own trusted environment. Unless 
