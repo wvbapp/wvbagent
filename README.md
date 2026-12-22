@@ -1,6 +1,6 @@
 # WVB Agent: AI-Powered Parental Control & Web Security
 
-Welcome to Web Vibe Breaker Agent (WVB Agent), a privacy-first web filtering system for parental control, productivity, and web security.
+Welcome to WVB Agent, a privacy-first web filtering system for parental control, productivity, and web security.
 
 WVB Agent provides **AI-powered website classification, management services, and multi-client connectivity** for WiseWeb, the browser extension that enforces web access policies on users' devices. It supports configurable AI providers, including local AI models, so users can choose where website classification takes place.
 
@@ -10,7 +10,7 @@ The system is designed to operate locally and can be used as a standalone web-fi
 
 ## 1. What is WVB Agent?
 
-WVB Agent is the **intelligence and management backend** for the WebWise . It runs as a background service on your computer and provides:
+WVB Agent is the **intelligence and management backend** for WiseWeb. It runs as a background service on your computer and provides:
 
 * **AI-Powered Website Classification:** Analyze and classify new and unknown websites using configurable AI models, including local models.
 * **Management Services:** Provide APIs and services for managing connected WiseWeb browser extensions and their configurations.
