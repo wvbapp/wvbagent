@@ -450,12 +450,16 @@ WVB Agent can now generate and send automated PDF insight reports.
 
 Configure your notification settings in the Management Console under the "Email Notification Settings" section.
 
----
-
 ## 17. Recent Features & Enhancements
 
 * **Generic License Support:** Extensions can now obtain a temporary generic license for streamlined activation.
 * **Proactive License Cleanup:** Implemented an 8-hour Time-To-Live (TTL) for cached licenses with an automatic, thread-safe background cleanup task that proactively reclaims slots.
 * **Enhanced Autopilot Responsiveness:** Configuration changes for the Approval Server now take effect immediately, eliminating delays in the browser extension's status indicator.
 * **OAuth 2.0 Support:** Added robust OAuth 2.0 support for secure, authenticated access to management APIs, including credential management and concurrent token limit enforcement.
+
+---
+## About
+Built by Carelum Lab.
+Website: [https://www.carelumlab.com](https://www.carelumlab.com)
+Contact: [support@carelumlab.com](mailto:support@carelumlab.com)
 
