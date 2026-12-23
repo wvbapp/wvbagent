@@ -414,15 +414,7 @@ The database includes a digital signature that can be verified using the include
 
 ## 15. End User License Agreement
 
-By installing or using this software, you agree to be bound by the **End User License Agreement**.
-
-Please read [EULA.txt](./EULA.txt) before proceeding.
-
-### Key Points
-
-* Intended for personal and family use.
-* Commercial use is prohibited without a separate license.
-* The software is provided "AS IS" without warranty.
+By installing or using this software, you agree to be bound by the terms of the **End User License Agreement**. Please read the full agreement in [EULA.txt](./EULA.txt) before proceeding.
 
 ---
 
