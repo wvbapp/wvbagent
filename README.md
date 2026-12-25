@@ -27,7 +27,7 @@ The system consists of two parts that can be either used independently or used t
 
 1. **WVB Agent (Backend):** A background service that provides AI classification, management APIs, database services, and connectivity for multiple WiseWeb clients.
 
-2. **WiseWeb (Browser Extension):** A browser extension for Chrome and Edge, with Safari support under development, which acts as the **Enforcer**. WiseWeb contains the policy engine and makes the final decision about whether a website should be allowed or blocked.
+2. **WiseWeb (Browser Extension):** A browser extension for Chrome, Edge, and Firefox, with Safari support under development, which acts as the **Enforcer**. WiseWeb contains the policy engine and makes the final decision about whether a website should be allowed or blocked.
 
 ### Independent Operation
 
@@ -171,13 +171,14 @@ Modern mobile browsers require a **Secure Context** for the Web Crypto API used 
 
 The **WiseWeb browser extension** is the browser-side Enforcer.
 
-### Chrome & Microsoft Edge
+### Chrome, Microsoft Edge, & Firefox
 
-The official extension is available through the Chrome Web Store:
+The official extension is available through the Chrome Web Store and the Firefox Add-ons store:
 
 **WiseWeb**
 
-[Chrome Web Store](https://chromewebstore.google.com/detail/njcdfejenjdfenjhakieaagmeobbdime)
+*   [Chrome Web Store](https://chromewebstore.google.com/detail/njcdfejenjdfenjhakieaagmeobbdime)
+*   [Firefox Add-ons](https://addons.mozilla.org/en-US/firefox/addon/wiseweb-safety-productivity/)
 
 ---
 

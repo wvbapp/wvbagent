@@ -26,7 +26,8 @@ Intended Use: This Software is intended for individual, personal, family, and bu
 Subject to your absolute compliance with the terms of this Agreement, the 
 Developer hereby grants you a personal, non-exclusive, non-transferable, 
 non-sublicensable, and limited license to download, install, and run the 
-compiled binary format of the Software on Devices owned or controlled by you.
+compiled binary format of the Software on Devices owned or controlled by you 
+(or on client Devices as expressly permitted under the MSP exception in Section 5).
 
 This license grants permission to use the compiled binary only; no source code 
 is provided, and no ownership rights are transferred to the End User.
@@ -40,7 +41,7 @@ property rights in the Software. The Software is licensed, not sold.
 No Modification: You may not modify, alter, adapt, translate, reverse-engineer, 
 decompile, disassemble, or attempt to derive the underlying logic of the 
 Software binary.
-No Redistribution: You may not redistribute, re-upload, rent, lease, lend, sell, or commercially exploit the binary file for any purpose whatsoever without prior written consent from the Developer. All public downloads must be directed to the official project repository page (e.g., SourceForge or GitHub) hosted by the Developer.
+No Redistribution: You may not redistribute, re-upload, rent, lease, lend, sell, or commercially exploit the binary file for any purpose whatsoever without prior written consent from the Developer. All public downloads must be directed to the official project repository page (e.g., GitHub, Chrome Web Store, Firefox Add-ons, or carelumlab.com) hosted by the Developer.
 
 Exception for Managed Service Providers (MSPs): Managed Service Providers (MSPs) are authorized to install and manage the Software on behalf of their clients solely for (a) internal evaluation and client proof-of-concept testing under an active, time-limited Trial License, or (b) ongoing production management services under an active, paid Commercial or MSP License covering the applicable number of client devices or seats. Upon expiration of a Trial License, continued client deployment requires a paid license. This exception does not authorize the standalone resale, white-labeling, or sub-licensing of the Software itself.
 
