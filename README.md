@@ -309,9 +309,9 @@ The WVB Agent AI engine can be configured through the Management Console.
 1. Install Ollama for your operating system.
 2. Pull the recommended model:
 
-```bash
-ollama pull qwen3.5:9b
-```
+    ```bash
+    ollama pull qwen3.5:9b
+    ```
 
 3. In the WVB Console, set:
 
