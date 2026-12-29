@@ -188,16 +188,9 @@ WVB Agent is available as pre-built native packages for macOS (`.pkg`) and Windo
 
 ### Desktop Installers
 
-WVB Agent installers for macOS (`.pkg`) and Windows (`.msi`) are available in Releases.
+Pre-built installers for macOS (`.pkg`) and Windows (`.msi`) are available on the Releases page.
 
-#### Installation Security
-
-Because the WVB Agent installers are currently self-signed, your operating system may display a security warning during installation, such as "Unidentified Developer" or a Windows SmartScreen warning.
-
-Please refer to the platform guides for instructions:
-
-* **macOS:** [README_MACOS.md](./README_MACOS.md)
-* **Windows:** [README_WINDOWS.md](./README_WINDOWS.md)
+**Note:** Installers are self-signed during early access and may trigger macOS Gatekeeper (Unidentified Developer) or Windows SmartScreen prompts (official Apple Developer ID & Authenticode certificates are planned post-beta). Follow [README_MACOS.md](./README_MACOS.md) or [README_WINDOWS.md](./README_WINDOWS.md) to approve the install, or deploy via Docker below.
 
 ### Docker Deployment (Official Container Image)
 
