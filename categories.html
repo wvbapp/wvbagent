@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Reference guide for WiseWeb and WVB Agent domain categories (IDs 0–98) and age group classifications (-1, 0, 13, 18)." />
+<title>Carelum Lab | WiseWeb — Domain Categories &amp; Age Groups Reference</title>
+<link rel="icon" href="clb_address.jpg" type="image/jpeg" />
+<style>
+:root {
+  --primary: #2563eb;
+  --primary-soft: #dbeafe;
+  --primary-dark: #1e40af;
+  --dark: #0f172a;
+  --text: #334155;
+  --muted: #64748b;
+  --bg: #f8fafc;
+  --card: #ffffff;
+  --border: #e2e8f0;
+  --green-bg: #dcfce7;
+  --green-fg: #166534;
+  --amber-bg: #fef3c7;
+  --amber-fg: #92400e;
+  --orange-bg: #ffedd5;
+  --orange-fg: #9a3412;
+  --rose-bg: #ffe4e6;
+  --rose-fg: #9f1239;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+  line-height: 1.6;
+}
+header {
+  background: var(--card);
+  border-bottom: 1px solid var(--border);
+  padding: 1rem 1.5rem;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+.nav {
+  max-width: 1080px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+.logo {
+  font-weight: 700;
+  font-size: 1.15rem;
+  color: var(--dark);
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+}
+.logo-img { height: 38px; width: auto; margin-right: 8px; border-radius: 4px; }
+.nav-links { display: flex; flex-wrap: wrap; align-items: center; gap: 1.25rem; }
+.nav-links a { text-decoration: none; color: var(--text); font-size: 0.95rem; }
+.nav-links a:hover, .nav-links a.active { color: var(--primary); font-weight: 600; }
+
+.container { max-width: 1080px; margin: 0 auto; padding: 0 1.5rem; }
+
+.hero {
+  padding: 3rem 1.5rem 2rem;
+  text-align: center;
+  max-width: 820px;
+  margin: 0 auto;
+}
+.badge {
+  display: inline-block;
+  background: var(--primary-soft);
+  color: var(--primary-dark);
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 0.3rem 0.85rem;
+  border-radius: 999px;
+  margin-bottom: 0.9rem;
+}
+h1 { font-size: 2.2rem; color: var(--dark); line-height: 1.2; margin-bottom: 0.85rem; }
+.hero p { font-size: 1.05rem; color: var(--text); }
+
+.section { margin: 2rem auto 3rem; }
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+h2 { font-size: 1.45rem; color: var(--dark); }
+.section-sub { color: var(--muted); font-size: 0.95rem; }
+
+/* Age Groups */
+.age-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+}
+.age-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.25rem 1.4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.age-top { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; }
+.age-pill {
+  display: inline-block;
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+}
+.age-neg { background: var(--rose-bg); color: var(--rose-fg); }
+.age-0 { background: var(--green-bg); color: var(--green-fg); }
+.age-13 { background: var(--amber-bg); color: var(--amber-fg); }
+.age-18 { background: var(--orange-bg); color: var(--orange-fg); }
+.age-code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.82rem; color: var(--muted); }
+.age-card h3 { font-size: 1.08rem; color: var(--dark); }
+.age-card p { font-size: 0.94rem; color: var(--text); }
+.age-note {
+  background: #f1f5f9;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1rem 1.25rem;
+  margin-top: 1rem;
+  font-size: 0.92rem;
+  color: var(--text);
+}
+.age-note code {
+  background: #e2e8f0;
+  padding: 0.1rem 0.35rem;
+  border-radius: 4px;
+  font-size: 0.85rem;
+}
+
+/* Controls */
+.controls-bar {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.15rem;
+  margin-bottom: 1.5rem;
+}
+.search-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+}
+.search-input {
+  flex: 1 1 260px;
+  padding: 0.65rem 0.9rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 0.96rem;
+  color: var(--dark);
+  background: var(--bg);
+}
+.search-input:focus {
+  outline: 2px solid var(--primary);
+  border-color: transparent;
+  background: var(--card);
+}
+.count-label {
+  font-size: 0.88rem;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.clear-btn {
+  padding: 0.6rem 0.95rem;
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--dark);
+  border-radius: 8px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.clear-btn:hover { background: var(--bg); }
+
+.filter-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 0.9rem;
+}
+.filter-pill {
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+.filter-pill:hover { border-color: var(--primary); color: var(--primary); }
+.filter-pill.active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #ffffff;
+}
+
+/* Category Groups */
+.group-block { margin-bottom: 2rem; scroll-margin-top: 120px; }
+.group-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.75rem;
+  padding-bottom: 0.45rem;
+  border-bottom: 1px solid var(--border);
+}
+.group-title { font-size: 1.12rem; color: var(--dark); font-weight: 700; }
+.group-count { font-size: 0.82rem; color: var(--muted); }
+
+.cat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 0.85rem;
+}
+.cat-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1rem 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.cat-card:hover {
+  border-color: #cbd5e1;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+}
+.cat-head {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+.cat-id {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.78rem;
+  font-weight: 700;
+  background: #f1f5f9;
+  color: var(--dark);
+  border: 1px solid var(--border);
+  padding: 0.15rem 0.5rem;
+  border-radius: 6px;
+  flex-shrink: 0;
+}
+.cat-name {
+  font-weight: 650;
+  font-size: 1rem;
+  color: var(--dark);
+}
+.cat-desc {
+  font-size: 0.9rem;
+  color: var(--text);
+}
+
+.empty-state {
+  display: none;
+  text-align: center;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 2.5rem 1rem;
+  color: var(--muted);
+}
+
+.usage-box {
+  background: #f1f5f9;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.4rem 1.5rem;
+  margin-top: 2.5rem;
+}
+.usage-box h3 { color: var(--dark); font-size: 1.05rem; margin-bottom: 0.5rem; }
+.usage-box p { font-size: 0.92rem; margin-bottom: 0.6rem; }
+.usage-box code {
+  background: #e2e8f0;
+  padding: 0.1rem 0.35rem;
+  border-radius: 4px;
+  font-size: 0.85rem;
+}
+
+footer {
+  border-top: 1px solid var(--border);
+  text-align: center;
+  padding: 2rem 1.5rem;
+  margin-top: 4rem;
+  font-size: 0.9rem;
+}
+footer a { color: var(--primary); text-decoration: none; margin: 0 0.75rem; }
+
+@media (max-width: 640px) {
+  .nav { flex-direction: column; }
+  .nav-links { justify-content: center; gap: 0.85rem; }
+  h1 { font-size: 1.75rem; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <a href="index.html" class="logo">
+      <img src="clb_logo.jpg" alt="Carelum Lab Logo" class="logo-img" />
+      Carelum Lab | WiseWeb
+    </a>
+    <nav class="nav-links" aria-label="Primary Navigation">
+      <a href="index.html">Home</a>
+      <a href="categories.html" class="active">Categories &amp; Age Groups</a>
+      <a href="wiseweb-teams.html">For Business</a>
+      <a href="license.html">30-Day Trial</a>
+      <a href="feedback.html">Feedback</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  <section class="hero">
+    <span class="badge">WISEWEB &amp; WVB AGENT REFERENCE</span>
+    <h1>Domain Categories Definitions</h1>
+    <p>
+      WiseWeb and WVB Agent classify websites into <strong>99 domain categories</strong> (IDs <code>0</code>–<code>98</code>) and <strong>4 age-group codes</strong> (<code>-1</code>, <code>0</code>, <code>13</code>, <code>18</code>) so families, individuals, and IT teams can build clear allow, block, and schedule policies.
+    </p>
+  </section>
+
+  <section id="age-groups" class="section" aria-labelledby="age-heading">
+    <div class="section-header">
+      <div>
+        <h2 id="age-heading">Age Group Classifications</h2>
+        <p class="section-sub">WiseWeb classifies websites into four audience thresholds based on content suitability. For full definitions of these age group codes, see <a href="age_group.html">Age Group Classifications</a>.</p>
+      </div>
+    </div>
+
+    <div class="age-note">
+      <strong>Policy Enforcement Logic:</strong>
+      <ul style="list-style-type: disc; padding-left: 1.5rem; margin-top: 0.5rem;">
+        <li style="margin-bottom: 0.25rem;"><strong>URL vs. Category:</strong> A specific URL classification takes precedence over a category's default age group.</li>
+        <li style="margin-bottom: 0.25rem;"><strong>Consistency:</strong> Individual URL age groups are generally equal to or higher than their parent category's age group.</li>
+        <li style="margin-bottom: 0.25rem;"><strong>Multiple Categories:</strong> If a URL is assigned multiple categories, the enforcement engine defaults to the highest (most restrictive) age group.</li>
+        <li><strong>Unknown (#0):</strong> This category acts as a fallback with <code>age_group: 0</code>. Under Parental Control, <strong>Under 13</strong> profiles permit <code>0</code>, while <strong>Under 18</strong> profiles permit <code>0</code> and <code>13</code>.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="category-risks" class="section" aria-labelledby="risk-heading">
+    <div class="section-header">
+      <div>
+        <h2 id="risk-heading">Category Risk Definitions</h2>
+        <p class="section-sub">Each category is assigned a risk score from 0 (Safe) to 10 (Critical) to drive the WVB Agent policy engine. For full definitions of these risk levels, see <a href="category_risk.html">Category Risk Definitions</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="domain-categories" class="section" aria-labelledby="cat-heading">
+    <div class="section-header">
+      <div>
+        <h2 id="cat-heading">Domain Categories (0–98)</h2>
+        <p class="section-sub">Search by category name, description, or numeric ID used in policy configuration. The 99 domain categories are organized into the following 12 functional groups:</p>
+        <ul style="margin-top: 10px; font-size: 0.9rem; color: var(--text); padding-left: 1.5rem;">
+          <li><a href="#status"><strong>Classification Status & Trust:</strong></a> Fundamental trust verification for unknown or highly reputable domains.</li>
+          <li><a href="#security"><strong>Cybersecurity Threats & Risk Signals:</strong></a> Domains linked to malicious infrastructure, phishing, and active cyber threats.</li>
+          <li><a href="#harmful"><strong>Harmful, Illegal & Restricted Content:</strong></a> Content promoting illegal activities, hate speech, extremism, or high-risk materials.</li>
+          <li><a href="#adult"><strong>Adult, Dating, Gambling & Substances:</strong></a> Explicit content, dating platforms, betting/gambling services, and controlled substances.</li>
+          <li><a href="#network"><strong>Privacy, Proxies & Web Infrastructure:</strong></a> Anonymizers, proxies, tracking scripts, CDNs, and backend web infrastructure.</li>
+          <li><a href="#tech"><strong>Technology, Software & AI:</strong></a> Tech-focused news, software downloads, AI tools, and developer resources.</li>
+          <li><a href="#finance"><strong>Finance, Business & Careers:</strong></a> Banking, insurance, corporate websites, job resources, and real estate.</li>
+          <li><a href="#knowledge"><strong>Education, Government, Law & News:</strong></a> Official government services, educational institutions, legal info, and news outlets.</li>
+          <li><a href="#lifestyle"><strong>Health, Food, Travel & Lifestyle:</strong></a> Healthcare services, nutrition, wellness, travel guides, and home/lifestyle tips.</li>
+          <li><a href="#shopping"><strong>Shopping & Marketplaces:</strong></a> Retail stores, multi-vendor marketplaces, classifieds, and discount/deal sites.</li>
+          <li><a href="#media"><strong>Entertainment, Sports, Arts & Hobbies:</strong></a> Streaming media, gaming platforms, sports/esports, arts, and general leisure hobbies.</li>
+          <li><a href="#social"><strong>Communication, Social & Web Portals:</strong></a> Social media platforms, messaging apps, email services, and general web portals.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="controls-bar">
+      <div class="search-row">
+        <input
+          type="search"
+          id="searchInput"
+          class="search-input"
+          placeholder="Search categories by name, description, or ID (e.g. 38, Phishing, AI)..."
+          aria-label="Search domain categories"
+        />
+        <span id="visibleCount" class="count-label">Showing 99 of 99 categories</span>
+        <button type="button" id="clearBtn" class="clear-btn">Reset</button>
+      </div>
+      <div id="filterPills" class="filter-pills" role="group" aria-label="Filter by category group"></div>
+    </div>
+
+    <div id="categoriesContainer"></div>
+    <div id="emptyState" class="empty-state">
+      No matching categories found. Try another keyword or click <strong>Reset</strong>.
+    </div>
+
+    <div class="usage-box">
+      <h3>Using Category IDs in Policies</h3>
+      <p>
+        Each category has a fixed numeric ID (<code>0</code>–<code>98</code>). When configuring WiseWeb via the WVB Console or Enterprise MDM JSON, reference these IDs in <code>allow_cats</code>, <code>block_cats</code>, or scheduled rules (<code>allow_sched[].categories</code>).
+      </p>
+      <p style="margin-bottom: 0;">
+        For example, setting <code>"allow_cats": [38, 39, 40]</code> allows <strong>Education</strong>, <strong>Online Courses</strong>, and <strong>Research</strong>, while <code>"block_cats": [1, 5, 16, 17]</code> blocks <strong>Adult / Pornography</strong>, <strong>Gambling</strong>, <strong>Malware</strong>, and <strong>Phishing</strong>.
+      </p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>
+    <a href="index.html">Home</a>
+    <a href="wiseweb-teams.html">WiseWeb for Business</a>
+    <a href="feedback.html">Feedback</a>
+    <a href="PRIVACY.md">Privacy Policy</a>
+    <a href="EULA.txt">EULA</a>
+    <a href="mailto:support&#64;carelumlab&#46;com">Support</a>
+  </p>
+  <p style="margin-top: 0.75rem; color: #64748b;">&copy; 2026 Carelum Lab. All rights reserved.</p>
+</footer>
+
+<script>
+const DATA_MAP = {"0": {"risk": 5, "age": 0}, "1": {"risk": 8, "age": 18}, "2": {"risk": 7, "age": 18}, "3": {"risk": 2, "age": 18}, "4": {"risk": 5, "age": 18}, "5": {"risk": 7, "age": 18}, "6": {"risk": 6, "age": 18}, "7": {"risk": 8, "age": 18}, "8": {"risk": 4, "age": 18}, "9": {"risk": 4, "age": 18}, "10": {"risk": 6, "age": -1}, "11": {"risk": 8, "age": -1}, "12": {"risk": 9, "age": -1}, "13": {"risk": 9, "age": -1}, "14": {"risk": 9, "age": -1}, "15": {"risk": 8, "age": -1}, "16": {"risk": 10, "age": -1}, "17": {"risk": 10, "age": -1}, "18": {"risk": 9, "age": -1}, "19": {"risk": 10, "age": -1}, "20": {"risk": 10, "age": -1}, "21": {"risk": 8, "age": -1}, "22": {"risk": 8, "age": -1}, "23": {"risk": 7, "age": -1}, "24": {"risk": 5, "age": -1}, "25": {"risk": 6, "age": 18}, "26": {"risk": 7, "age": 18}, "27": {"risk": 6, "age": 13}, "28": {"risk": 9, "age": -1}, "29": {"risk": 5, "age": 18}, "30": {"risk": 7, "age": 18}, "31": {"risk": 2, "age": 13}, "32": {"risk": 2, "age": 13}, "33": {"risk": 2, "age": 13}, "34": {"risk": 2, "age": 13}, "35": {"risk": 3, "age": 13}, "36": {"risk": 2, "age": 0}, "37": {"risk": 2, "age": 0}, "38": {"risk": 1, "age": 0}, "39": {"risk": 1, "age": 0}, "40": {"risk": 1, "age": 0}, "41": {"risk": 1, "age": 0}, "42": {"risk": 4, "age": 13}, "43": {"risk": 2, "age": 13}, "44": {"risk": 4, "age": 13}, "45": {"risk": 2, "age": 13}, "46": {"risk": 2, "age": 13}, "47": {"risk": 1, "age": 0}, "48": {"risk": 2, "age": 13}, "49": {"risk": 1, "age": 13}, "50": {"risk": 3, "age": 13}, "51": {"risk": 2, "age": 13}, "52": {"risk": 2, "age": 13}, "53": {"risk": 2, "age": 0}, "54": {"risk": 2, "age": 0}, "55": {"risk": 2, "age": 0}, "56": {"risk": 2, "age": 0}, "57": {"risk": 2, "age": 0}, "58": {"risk": 2, "age": 0}, "59": {"risk": 2, "age": 0}, "60": {"risk": 3, "age": 0}, "61": {"risk": 3, "age": 0}, "62": {"risk": 4, "age": 0}, "63": {"risk": 4, "age": 0}, "64": {"risk": 4, "age": 0}, "65": {"risk": 2, "age": 0}, "66": {"risk": 6, "age": 13}, "67": {"risk": 2, "age": 0}, "68": {"risk": 3, "age": 13}, "69": {"risk": 2, "age": 0}, "70": {"risk": 3, "age": 13}, "71": {"risk": 4, "age": 13}, "72": {"risk": 6, "age": 18}, "73": {"risk": 3, "age": 13}, "74": {"risk": 2, "age": 0}, "75": {"risk": 3, "age": 13}, "76": {"risk": 2, "age": 13}, "77": {"risk": 2, "age": 13}, "78": {"risk": 4, "age": 13}, "79": {"risk": 3, "age": 13}, "80": {"risk": 2, "age": 13}, "81": {"risk": 4, "age": 18}, "82": {"risk": 2, "age": 0}, "83": {"risk": 2, "age": 0}, "84": {"risk": 1, "age": 0}, "85": {"risk": 1, "age": 0}, "86": {"risk": 4, "age": 13}, "87": {"risk": 4, "age": 13}, "88": {"risk": 4, "age": 13}, "89": {"risk": 4, "age": 13}, "90": {"risk": 3, "age": 13}, "91": {"risk": 2, "age": 0}, "92": {"risk": 2, "age": 13}, "93": {"risk": 4, "age": 18}, "94": {"risk": 4, "age": 18}, "95": {"risk": 2, "age": 0}, "96": {"risk": 3, "age": 18}, "97": {"risk": 2, "age": 13}, "98": {"risk": 0, "age": 0}};
+
+const CATEGORY_GROUPS = [
+  {
+    id: "status",
+    title: "Classification Status & Trust",
+    items: [
+      { id: 0, name: "Unknown", desc: "Not enough information to make a category decision." },
+      { id: 98, name: "Safe / Trusted", desc: "Highly reputable and verified sites." }
+    ]
+  },
+  {
+    id: "security",
+    title: "Cybersecurity Threats & Risk Signals",
+    items: [
+      { id: 15, name: "Hacking", desc: "Tutorials, forums, or tools related to hacking." },
+      { id: 16, name: "Malware", desc: "Sites distributing malicious software." },
+      { id: 17, name: "Phishing", desc: "Fraudulent sites attempting to steal credentials." },
+      { id: 18, name: "Scam / Fraud", desc: "Sites involved in deceptive or fraudulent schemes." },
+      { id: 19, name: "Command and Control", desc: "Domains used by malware to communicate with attackers." },
+      { id: 20, name: "Botnets", desc: "Infrastructure controlling compromised devices." },
+      { id: 21, name: "Spam URLs", desc: "Domains frequently used in spam campaigns." },
+      { id: 22, name: "Suspicious", desc: "Sites showing risky or unusual behavior." },
+      { id: 23, name: "Newly Registered Domains", desc: "Recently created domains with higher uncertainty." },
+      { id: 24, name: "Parked Domains", desc: "Domains registered but not actively used." },
+      { id: 30, name: "Crypto Mining", desc: "Sites hosting browser-based mining scripts." }
+    ]
+  },
+  {
+    id: "harmful",
+    title: "Harmful, Illegal & Restricted Content",
+    items: [
+      { id: 10, name: "Weapons", desc: "Sites discussing or selling weapons." },
+      { id: 11, name: "Violence", desc: "Graphic violence or violent activities." },
+      { id: 12, name: "Hate Speech", desc: "Content promoting hate or discrimination." },
+      { id: 13, name: "Extremism", desc: "Content associated with extremist ideologies." },
+      { id: 14, name: "Illegal Activities", desc: "Content facilitating illegal actions." },
+      { id: 28, name: "Tor / Dark Web", desc: "Gateways or information related to Tor networks." }
+    ]
+  },
+  {
+    id: "adult",
+    title: "Adult, Dating, Gambling & Substances",
+    items: [
+      { id: 1, name: "Adult / Pornography", desc: "Explicit sexual content intended for adults." },
+      { id: 2, name: "Nudity", desc: "Non-explicit nudity content such as art or photography." },
+      { id: 3, name: "Sex Education", desc: "Educational information about sexual health and reproduction." },
+      { id: 4, name: "Dating", desc: "Online dating and matchmaking platforms." },
+      { id: 5, name: "Gambling", desc: "Online casinos, betting, lotteries, and wagering platforms." },
+      { id: 6, name: "Betting Tips", desc: "Sites providing gambling strategies or betting advice." },
+      { id: 7, name: "Drugs", desc: "Content promoting or discussing illegal drugs." },
+      { id: 8, name: "Alcohol", desc: "Sites related to alcoholic beverages and consumption." },
+      { id: 9, name: "Tobacco", desc: "Content related to tobacco products and smoking." }
+    ]
+  },
+  {
+    id: "network",
+    title: "Privacy, Proxies & Web Infrastructure",
+    items: [
+      { id: 25, name: "Dynamic DNS", desc: "Domains using frequently changing IP addresses." },
+      { id: 26, name: "Proxy / Anonymizer", desc: "Services used to bypass filtering or hide identity." },
+      { id: 27, name: "VPN Services", desc: "Websites offering VPN or anonymity services." },
+      { id: 93, name: "Advertising", desc: "Online advertising networks." },
+      { id: 94, name: "Analytics / Tracking", desc: "User tracking and analytics platforms." },
+      { id: 95, name: "CDN", desc: "Content delivery networks." },
+      { id: 96, name: "Hosting Providers", desc: "Web hosting and infrastructure providers." }
+    ]
+  },
+  {
+    id: "tech",
+    title: "Technology, Software & AI",
+    items: [
+      { id: 65, name: "Technology", desc: "Technology news and products." },
+      { id: 66, name: "Software Download", desc: "Sites offering downloadable software." },
+      { id: 67, name: "Open Source", desc: "Open-source software communities." },
+      { id: 68, name: "Cloud Services", desc: "Cloud storage or SaaS platforms." },
+      { id: 69, name: "Developer Tools", desc: "Programming resources and developer platforms." },
+      { id: 70, name: "AI Tools", desc: "Artificial intelligence tools and services." },
+      { id: 71, name: "Data Storage", desc: "Online storage and file hosting services." },
+      { id: 72, name: "File Sharing", desc: "Peer-to-peer or file distribution services." },
+      { id: 97, name: "APIs", desc: "Public API platforms and developer services." }
+    ]
+  },
+  {
+    id: "finance",
+    title: "Finance, Business & Careers",
+    items: [
+      { id: 29, name: "Cryptocurrency", desc: "Sites related to digital currencies or blockchain." },
+      { id: 31, name: "Finance", desc: "Banking, investment, or financial services." },
+      { id: 32, name: "Insurance", desc: "Insurance companies and services." },
+      { id: 33, name: "Personal Finance", desc: "Budgeting, credit, and financial planning." },
+      { id: 34, name: "Business", desc: "Corporate websites and services." },
+      { id: 35, name: "Startups", desc: "Content related to startup companies." },
+      { id: 36, name: "Careers", desc: "Job search and employment resources." },
+      { id: 37, name: "Recruiting", desc: "Recruitment platforms and HR services." },
+      { id: 58, name: "Real Estate", desc: "Property listings and real estate services." }
+    ]
+  },
+  {
+    id: "knowledge",
+    title: "Education, Government, Law & News",
+    items: [
+      { id: 38, name: "Education", desc: "Educational institutions and learning platforms." },
+      { id: 39, name: "Online Courses", desc: "Digital learning platforms and MOOCs." },
+      { id: 40, name: "Research", desc: "Scientific publications and research content." },
+      { id: 41, name: "Government", desc: "Official government websites." },
+      { id: 42, name: "Military", desc: "Military organizations and information." },
+      { id: 43, name: "Law", desc: "Legal information and law firms." },
+      { id: 44, name: "Politics", desc: "Political parties, campaigns, or commentary." },
+      { id: 45, name: "News", desc: "News organizations and journalism." },
+      { id: 46, name: "Local News", desc: "Regional or community news." },
+      { id: 47, name: "Weather", desc: "Weather forecasts and meteorology sites." }
+    ]
+  },
+  {
+    id: "lifestyle",
+    title: "Health, Food, Travel & Lifestyle",
+    items: [
+      { id: 48, name: "Health", desc: "Healthcare information and services." },
+      { id: 49, name: "Medical Research", desc: "Clinical research and medical studies." },
+      { id: 50, name: "Pharmaceuticals", desc: "Drug manufacturers and medication information." },
+      { id: 51, name: "Fitness", desc: "Exercise and fitness-related content." },
+      { id: 52, name: "Nutrition", desc: "Diet and nutrition information." },
+      { id: 53, name: "Food & Drink", desc: "Recipes, restaurants, and food culture." },
+      { id: 54, name: "Restaurants", desc: "Restaurant directories and reviews." },
+      { id: 55, name: "Travel", desc: "Travel guides, booking, and tourism." },
+      { id: 56, name: "Transportation", desc: "Airlines, railways, and transit systems." },
+      { id: 57, name: "Hotels", desc: "Hotel booking platforms and hotel chains." },
+      { id: 59, name: "Home & Garden", desc: "Home improvement and gardening." }
+    ]
+  },
+  {
+    id: "shopping",
+    title: "Shopping & Marketplaces",
+    items: [
+      { id: 60, name: "Shopping", desc: "Online retail stores." },
+      { id: 61, name: "Marketplaces", desc: "Multi-vendor shopping platforms." },
+      { id: 62, name: "Coupons", desc: "Discount and deal websites." },
+      { id: 63, name: "Auctions", desc: "Online auction platforms." },
+      { id: 64, name: "Classifieds", desc: "Online classified advertisement sites." }
+    ]
+  },
+  {
+    id: "media",
+    title: "Entertainment, Sports, Arts & Hobbies",
+    items: [
+      { id: 73, name: "Streaming Media", desc: "Video or audio streaming platforms." },
+      { id: 74, name: "Music", desc: "Music streaming and artist sites." },
+      { id: 75, name: "Movies", desc: "Film-related websites." },
+      { id: 76, name: "Television", desc: "TV shows and broadcasting platforms." },
+      { id: 77, name: "Entertainment", desc: "Celebrity news and entertainment content." },
+      { id: 78, name: "Gaming", desc: "Video game platforms and communities." },
+      { id: 79, name: "Esports", desc: "Competitive gaming and esports content." },
+      { id: 80, name: "Sports", desc: "Sports teams, scores, and news." },
+      { id: 81, name: "Fantasy Sports", desc: "Fantasy sports leagues and tools." },
+      { id: 82, name: "Hobbies", desc: "Personal hobbies and leisure activities." },
+      { id: 83, name: "Photography", desc: "Photography portfolios and resources." },
+      { id: 84, name: "Art", desc: "Art galleries and art-related content." },
+      { id: 85, name: "Books & Literature", desc: "Book reviews and literary resources." }
+    ]
+  },
+  {
+    id: "social",
+    title: "Communication, Social & Web Portals",
+    items: [
+      { id: 86, name: "Blogs", desc: "Personal or professional blogging platforms." },
+      { id: 87, name: "Forums", desc: "Online discussion boards." },
+      { id: 88, name: "Social Networking", desc: "Social media platforms." },
+      { id: 89, name: "Messaging", desc: "Online messaging or chat services." },
+      { id: 90, name: "Email", desc: "Web-based email services." },
+      { id: 91, name: "Search Engines", desc: "Web search engines." },
+      { id: 92, name: "Web Portals", desc: "General-purpose internet portals." }
+    ]
+  }
+];
+
+let activeGroup = "all";
+const totalCategories = CATEGORY_GROUPS.reduce((sum, g) => sum + g.items.length, 0);
+
+const searchInput = document.getElementById("searchInput");
+const clearBtn = document.getElementById("clearBtn");
+const filterPillsEl = document.getElementById("filterPills");
+const containerEl = document.getElementById("categoriesContainer");
+const visibleCountEl = document.getElementById("visibleCount");
+const emptyStateEl = document.getElementById("emptyState");
+
+function escapeHtml(str) {
+  return String(str)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function renderFilterPills() {
+  const pills = [{ id: "all", title: `All (${totalCategories})` }].concat(
+    CATEGORY_GROUPS.map((g) => ({ id: g.id, title: `${g.title} (${g.items.length})` }))
+  );
+  filterPillsEl.innerHTML = pills
+    .map(
+      (p) =>
+        `<button type="button" class="filter-pill${activeGroup === p.id ? " active" : ""}" data-group="${p.id}">${escapeHtml(p.title)}</button>`
+    )
+    .join("");
+}
+
+function renderCategories() {
+  const query = searchInput.value.trim().toLowerCase();
+  let shown = 0;
+  const htmlParts = [];
+
+  for (const group of CATEGORY_GROUPS) {
+    if (activeGroup !== "all" && group.id !== activeGroup) continue;
+
+    const matched = group.items.filter((item) => {
+      if (!query) return true;
+      return (
+        String(item.id) === query ||
+        `#${item.id}` === query ||
+        item.name.toLowerCase().includes(query) ||
+        item.desc.toLowerCase().includes(query)
+      );
+    });
+
+    if (matched.length === 0) continue;
+    shown += matched.length;
+
+    const cardsHtml = matched
+      .map(
+        (item) => `
+        <article class="cat-card">
+          <div class="cat-head">
+            <span class="cat-id">#${item.id}</span>
+            <h3 class="cat-name">${escapeHtml(item.name)}</h3>
+          </div>
+          <p class="cat-desc">${escapeHtml(item.desc)}</p>
+          <div style="margin-top: 0.5rem; font-size: 0.85rem; color: var(--muted);">
+             Risk: <strong>${DATA_MAP[item.id] ? DATA_MAP[item.id].risk : "N/A"}</strong> | 
+             Age: <strong>${DATA_MAP[item.id] ? DATA_MAP[item.id].age : "N/A"}</strong>
+          </div>
+        </article>`
+      )
+      .join("");
+
+    htmlParts.push(`
+      <section id="${group.id}" class="group-block" aria-label="${escapeHtml(group.title)}">
+        <div class="group-title-row">
+          <h3 class="group-title">&bullet; ${escapeHtml(group.title)}</h3>
+          <span class="group-count">${matched.length} ${matched.length === 1 ? "category" : "categories"}</span>
+        </div>
+        <div class="cat-grid">${cardsHtml}</div>
+      </section>
+    `);
+  }
+
+  containerEl.innerHTML = htmlParts.join("");
+  visibleCountEl.textContent = `Showing ${shown} of ${totalCategories} categories`;
+  emptyStateEl.style.display = shown === 0 ? "block" : "none";
+}
+
+filterPillsEl.addEventListener("click", (e) => {
+  const btn = e.target.closest(".filter-pill");
+  if (!btn) return;
+  activeGroup = btn.dataset.group;
+  renderFilterPills();
+  renderCategories();
+});
+
+searchInput.addEventListener("input", renderCategories);
+
+clearBtn.addEventListener("click", () => {
+  searchInput.value = "";
+  activeGroup = "all";
+  renderFilterPills();
+  renderCategories();
+  searchInput.focus();
+});
+
+renderFilterPills();
+renderCategories();
+</script>
+</body>
+</html>

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Category Risk Definitions | WiseWeb</title>
+<style>
+:root { --primary: #2563eb; --dark: #0f172a; --text: #334155; --bg: #f8fafc; --card: #ffffff; --border: #e2e8f0; }
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: var(--text); background: var(--bg); line-height: 1.6; padding: 1.5rem 1rem; max-width: 960px; margin: 0 auto; }
+h1 { color: var(--dark); margin-bottom: 1.5rem; }
+h2 { color: var(--primary); margin-top: 2rem; border-bottom: 1px solid var(--border); padding-bottom: 0.5rem; }
+h3 { color: var(--dark); margin-top: 1.5rem; }
+ul { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 1.5rem 1rem; margin-top: 1rem; }
+li { margin-bottom: 0.5rem; margin-left: 1rem; }
+</style>
+</head>
+<body>
+<h1>Web Filtering Category Risk Score Definitions (0-10)</h1>
+<p>This document defines the risk scoring system used to classify the security and content risks of various web categories. Scores drive the default behavior of the WVB Agent policy engine.</p>
+
+<h2>Risk Level Scale</h2>
+
+<h3>[0] Safe / Trusted</h3>
+<ul>
+    <li><strong>Definition:</strong> Highly reputable, verified, and essential infrastructure.</li>
+    <li><strong>Examples:</strong> Major CDNs, known safe system services.</li>
+    <li><strong>Policy:</strong> Always allowed.</li>
+</ul>
+
+<h3>[1 - 2] Low Risk</h3>
+<ul>
+    <li><strong>Definition:</strong> Benign, informative, or official content with minimal security risk.</li>
+    <li><strong>Examples:</strong> Education, Government, Weather, Research, Health, Finance.</li>
+    <li><strong>Behavior:</strong> Sites are typically well-maintained, strictly regulated, and low-volatility.</li>
+</ul>
+
+<h3>[3 - 4] Low-Medium Risk</h3>
+<ul>
+    <li><strong>Definition:</strong> General utility or commercial sites that are safe but occasionally host third-party tracking or require user discretion.</li>
+    <li><strong>Examples:</strong> Shopping, Personal Finance, Cloud Services, Sports, Fitness.</li>
+    <li><strong>Behavior:</strong> Potential for targeted advertising or minor tracking; no direct security threat.</li>
+</ul>
+
+<h3>[5] Moderate Risk (Volatility)</h3>
+<ul>
+    <li><strong>Definition:</strong> High-variability content. Primarily user-generated or platform-based content where safety depends on the specific user activity or unclassified domains.</li>
+    <li><strong>Examples:</strong> Unknown (Default), General Forums, Blogs, Social Networking, Classifieds.</li>
+    <li><strong>Behavior:</strong> Potential for encountering malicious links within user-contributed content (posts, comments, or shared files).</li>
+</ul>
+
+<h3>[6 - 7] Medium-High Risk</h3>
+<ul>
+    <li><strong>Definition:</strong> Categories frequently associated with software distribution, copyright grey areas, or aggressive marketing.</li>
+    <li><strong>Examples:</strong> Software Download, File Sharing, Newly Registered Domains, Dating, Gambling.</li>
+    <li><strong>Behavior:</strong> High probability of encountering "PUPs" (Potentially Unwanted Programs) or deceptive advertisements.</li>
+</ul>
+
+<h3>[8] High Risk</h3>
+<ul>
+    <li><strong>Definition:</strong> Content frequently associated with illicit activity, illegal substances, or security exploitation.</li>
+    <li><strong>Examples:</strong> Adult / Pornography, Drugs, Hacking, Spam URLs.</li>
+    <li><strong>Behavior:</strong> Sites often host exploit kits, drive-by downloads, or promote illicit activities.</li>
+</ul>
+
+<h3>[9] Very High Risk</h3>
+<ul>
+    <li><strong>Definition:</strong> Content with the intent to deceive, radicalize, or facilitate illegal acts.</li>
+    <li><strong>Examples:</strong> Scam / Fraud, Hate Speech, Extremism, Illegal Activities, Tor / Dark Web.</li>
+    <li><strong>Behavior:</strong> Direct intent to deceive users, steal funds, or radicalize.</li>
+</ul>
+
+<h3>[10] Critical Risk</h3>
+<ul>
+    <li><strong>Definition:</strong> Confirmed malicious infrastructure.</li>
+    <li><strong>Examples:</strong> Malware, Phishing, Command and Control (C2), Botnets.</li>
+    <li><strong>Behavior:</strong> Actively engaged in cyberattacks, data exfiltration, or device infection.</li>
+</ul>
+</body>
+</html>
