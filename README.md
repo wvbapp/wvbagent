@@ -84,7 +84,50 @@ WiseWeb does not require an Approval Server to operate independently.
 
 ---
 
-## 4. WVB Console: Your Management Station
+## 4. Security & Key Management
+
+WVB Agent uses a `MASTER_KEY` root-of-trust to protect sensitive data at rest (RSA private keys, OAuth secrets). The management of this key depends on your platform:
+
+| Platform | Key Management Strategy | User Action |
+| :--- | :--- | :--- |
+| **macOS** | Automatically derived from hardware ID. | Zero-touch (Automatic). |
+| **Windows**| Automatically derived from hardware ID. | Zero-touch (Automatic). |
+| **Container**| Provided via `MASTER_KEY` environment variable. | **Mandatory** setup by admin. |
+
+### MASTER_KEY Requirements (Containerized Deployments)
+
+When running in a container, you **MUST** provide the `MASTER_KEY` to ensure your data remains accessible across container restarts.
+
+*   **Format:** URL-safe Base64 encoded string.
+*   **Length:** Exactly 44 characters long.
+*   **Content:** Must represent 32 bytes of high-entropy random data.
+
+#### How to Generate a Key
+
+You can generate a valid key using the following Python command:
+
+```bash
+python3 -c "from cryptography.fernet import Fernet; print(Fernet.generate_key().decode())"
+```
+
+#### Configuring the Container
+
+Pass the generated key to your container at startup:
+
+```bash
+docker run -d \
+  ... \
+  -e MASTER_KEY=YOUR_GENERATED_44_CHARACTER_KEY_HERE \
+  -e RUNNING_IN_CONTAINER=true \
+  ... \
+  ghcr.io/wvbapp/wvbagent:latest
+```
+
+*If `MASTER_KEY` is missing in a containerized environment, the agent will log a critical error and refuse to start to prevent data loss.*
+
+---
+
+## 5. WVB Console: Your Management Station
 
 The **WVB Console** is the centralized management interface for WVB Agent.
 
@@ -194,10 +237,10 @@ Pre-built installers for macOS (`.pkg`) and Windows (`.msi`) are available on th
 
 ### Docker Deployment (Official Container Image)
 
-The official compiled binary image is published to GitHub Container Registry (GHCR):
+The official compiled multi-architecture binary image (`linux/amd64` and `linux/arm64`) is published to GitHub Container Registry (GHCR):
 
 ```bash
-docker pull --platform linux/amd64 ghcr.io/wvbapp/wvbagent:latest
+docker pull ghcr.io/wvbapp/wvbagent:latest
 ```
 
 #### Running the Container with Persistent Storage
@@ -205,7 +248,6 @@ docker pull --platform linux/amd64 ghcr.io/wvbapp/wvbagent:latest
 ```bash
 docker run -d \
   --name wvbagent \
-  --platform linux/amd64 \
   -p 8051:8051 \
   -p 8443:8443 \
   -p 8445:8445 \
@@ -216,7 +258,7 @@ docker run -d \
   ghcr.io/wvbapp/wvbagent:latest
 ```
 
-> **Note for Apple Silicon (M-series Mac) users:** The image is built for `linux/amd64`. Docker Desktop for Mac automatically runs it via Rosetta 2 emulation when specifying `--platform linux/amd64`.
+> **Multi-Architecture Support (`linux/amd64` & `linux/arm64`):** Docker automatically pulls the native image for your host—including x86_64 Linux/Windows, Apple Silicon (M-series) Macs, and ARM64 Linux servers (such as AWS Graviton or Raspberry Pi)—without emulation. Pass `--platform linux/amd64` or `--platform linux/arm64` only if you need to force a specific architecture.
 
 * **Administrator Setup Token:** Check the container logs upon first startup to retrieve your one-time setup token:
   ```bash
@@ -295,12 +337,12 @@ The WVB Agent AI engine can be configured through the Management Console.
 ### Default Configuration
 
 * **Provider:** Ollama
-* **Model:** `qwen3.5:9b`
+* **Model:** `qwen3.5:9b` (set in the bundled `config.md`; if `Model` is omitted, the agent's internal fallback is `qwen3.5:4b`)
 
 ### Option A: Local AI — Ollama
 
 1. Install Ollama for your operating system.
-2. Pull the recommended model:
+2. Pull the configured model (`qwen3.5:9b` by default in packaged/Docker installs, or `qwen3.5:4b` if using the built-in fallback):
 
     ```bash
     ollama pull qwen3.5:9b
@@ -309,7 +351,7 @@ The WVB Agent AI engine can be configured through the Management Console.
 3. In the WVB Console, set:
 
    * Provider: **Ollama**
-   * Model: **qwen3.5:9b**
+   * Model: **qwen3.5:9b** (or **qwen3.5:4b**)
 
 Local AI is recommended when maximum privacy is desired.
 
@@ -349,7 +391,7 @@ The **WiseWeb policy engine always makes the final access decision**.
 
 ## 14. Verification & Supply Chain Security
 
-To ensure absolute authenticity and user trust, all official releases (Docker images, database files) are cryptographically signed using the official project public key ([package_public_key.pem](./package_public_key.pem)).
+To ensure absolute authenticity and user trust, official releases (Docker container images and desktop installer packages) are cryptographically signed using the official project public key ([package_public_key.pem](./package_public_key.pem)).
 
 ### 14.1 Docker Image & Vulnerability Scan Verification
 
@@ -386,22 +428,23 @@ cosign verify-attestation --key package_public_key.pem --type vuln ghcr.io/wvbap
 
 ---
 
-### 14.2 Database Verification
+### 14.2 Installer & Package Signature Verification
 
 A database file (`urldb-1k.db`) containing 1,000 pre-classified URLs and category definitions is provided with the system.
-
 The database includes a digital signature that can be verified using the included tools and `package_public_key.pem`.
+
+Release packages in `release` (such as the macOS `.pkg` and Windows `.msi` installers) include companion `.sig` signature files that can be verified using the scripts below and [package_public_key.pem](./package_public_key.pem).
 
 #### macOS
 
 ```bash
-./scripts/verify_macos.sh urldb-1k.db package_public_key.pem
+./scripts/verify_macos.sh release/wvb-agent-macos-<version>.pkg package_public_key.pem
 ```
 
 #### Windows
 
 ```powershell
-.\winscripts\verify_windows.ps1 -PackageFile urldb-1k.db -PublicKeyFile package_public_key.pem
+.\winscripts\verify_windows.ps1 -PackageFile release\wvb-agent-windows-<version>.msi -PublicKeyFile package_public_key.pem
 ```
 
 ---
@@ -428,7 +471,7 @@ If you configure a cloud AI provider, information required for website classific
 WVB Agent can now generate and send automated PDF insight reports.
 
 ### Key Features:
-- **Scheduled Reports:** Configure hourly delivery of detailed activity reports.
+- **Scheduled Reports:** Configure daily delivery of detailed activity reports at a chosen hour of the day (`0:00`–`23:00`).
 - **Manual Trigger:** Generate reports instantly via the Management Console.
 - **Visual Reports:** PDF reports include pie charts, bar charts, and tabular data (Domain, Category, Age Group, Risk Score, Duration).
 - **Optimized Dispatch:** Multiple plugin reports are bundled into a single email for efficiency.
